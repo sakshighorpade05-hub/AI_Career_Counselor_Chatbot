@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Career Counselor Test</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e3f2fd;
+      margin: 0;
+      padding: 40px 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-y: auto;
+    }
+
+    .container {
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 600px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2196f3;
+    }
+    .hidden {
+      display: none;
+    }
+    .button {
+      background-color: #2196f3;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    .button:hover {
+      background-color: #1976d2;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .question {
+      margin-top: 20px;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    .radio-group label {
+      display: block;
+      margin-left: 10px;
+    }
+    canvas {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Page 1: Select Class -->
+  <div class="container" id="classSelectPage">
+    <h2>Select Class</h2>
+    <div class="options">
+      <button class="button" onclick="startQuestions('10th')">10th Pass</button>
+      <button class="button" onclick="startQuestions('12th')">12th Pass</button>
+    </div>
+  </div>
+
+  <!-- Page 2: Questions -->
+  <div class="container hidden" id="questionPage">
+    <h2 id="questionTitle">Career Questions</h2>
+    <form id="questionForm"></form>
+    <button class="button" onclick="submitAnswers()">Submit</button>
+  </div>
+
+  <!-- Page 3: Result -->
+  <div class="container hidden" id="resultPage">
+    <h2>Suggested Career Path</h2>
+    <pre id="careerResult" style="white-space: pre-wrap; font-size: 16px;"></pre>
+    <canvas id="resultChart" width="400" height="250"></canvas>
+    
+    <!-- 🔹 Career Roadmap -->
+    <div id="careerRoadmap" style="margin-top: 30px;">
+      <h3 style="color:#1976d2; text-align:center;">Career Roadmap</h3>
+      <ul id="roadmapList" style="list-style:none; padding:0;"></ul>
+    </div>
+
+    <button class="button" onclick="goToNextPage()">Complete Test</button>
+  </div>
+
+  <script>
+    const questions10 = [
+      { q: "Which subject do you like the most?", options: ["Science", "Math", "Literature", "Drawing", "Economics"] },
+      { q: "Which activity do you enjoy?", options: ["Solving problems", "Writing stories", "Sketching", "Doing experiments", "Handling money"] },
+      { q: "What is your strength?", options: ["Logical thinking", "Creativity", "Art", "Communication", "Leadership"] },
+      { q: "What excites you more?", options: ["Robots", "Novels", "Paintings", "Formulas", "Budgets"] },
+      { q: "Preferred school project?", options: ["Science fair", "Drama", "Poster making", "Math model", "Business idea"] },
+      { q: "What do friends ask your help with?", options: ["Math", "English", "Drawing", "Advice", "Planning"] },
+      { q: "Favorite club?", options: ["Science Club", "Drama Club", "Art Club", "Finance Club", "Debate Club"] },
+      { q: "Which device do you like?", options: ["Calculator", "Camera", "Microscope", "Paintbrush", "Cash register"] },
+      { q: "What type of movies do you like?", options: ["Sci-Fi", "Romantic", "Artistic", "Biographies", "Business dramas"] },
+      { q: "What's your dream project?", options: ["Inventing something", "Writing a book", "Creating an artwork", "Leading a team", "Running a shop"] }
+    ];
+    const questions12 = [
+      { q: "Which career interests you the most?", options: ["Engineer", "Doctor", "Artist", "Businessperson", "Teacher"] },
+      { q: "Which subject do you excel in?", options: ["Math", "Biology", "Economics", "History", "Sociology"] },
+      { q: "What kind of work do you enjoy?", options: ["Technical", "Helping others", "Creative work", "Managing people", "Explaining ideas"] },
+      { q: "Choose your preferred environment:", options: ["Lab", "Clinic", "Studio", "Office", "Classroom"] },
+      { q: "Your dream project?", options: ["Build an app", "Cure a disease", "Paint a masterpiece", "Start a company", "Teach a class"] },
+      { q: "Favorite school activity?", options: ["Coding", "Volunteering", "Drawing", "Presenting", "Writing"] },
+      { q: "What inspires you the most?", options: ["Innovation", "Saving lives", "Expression", "Success stories", "Changing minds"] },
+      { q: "Preferred field of study?", options: ["Engineering", "Medicine", "Design", "Business", "Education"] },
+      { q: "Which personality suits you?", options: ["Problem solver", "Empathetic", "Imaginative", "Leader", "Listener"] },
+      { q: "What do you search online?", options: ["Tech trends", "Medical news", "Art ideas", "Startup tips", "Teaching hacks"] },
+      { q: "Which role would you pick in a group?", options: ["Tech Lead", "Caregiver", "Creative Designer", "Manager", "Tutor"] }
+    ];
+
+    let selectedClass = "";
+    let chartInstance = null;
+
+    function startQuestions(cls) {
+      selectedClass = cls;
+      document.getElementById("classSelectPage").classList.add("hidden");
+      document.getElementById("questionPage").classList.remove("hidden");
+
+      const qSet = cls === "10th" ? questions10 : questions12;
+      document.getElementById("questionTitle").innerText = `Questions for ${cls} Student`;
+      const form = document.getElementById("questionForm");
+      form.innerHTML = "";
+
+      qSet.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "question";
+        div.innerHTML = `<label>${item.q}</label>`;
+        const radioGroup = document.createElement("div");
+        radioGroup.className = "radio-group";
+        item.options.forEach(opt => {
+          const id = `q${idx}_${opt}`;
+          radioGroup.innerHTML += `<label><input type="radio" name="q${idx}" value="${opt}" id="${id}"> ${opt}</label>`;
+        });
+        div.appendChild(radioGroup);
+        form.appendChild(div);
+      });
+    }
+
+    function submitTest(scores, careers) {
+      fetch('/submit_test', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ score: scores.join(", "), careers: careers })
+      })
+      .then(res => res.json())
+      .then(data => console.log(data))
+      .catch(err => console.error(err));
+    }
+
+    const careerRoadmaps = {
+      "Engineer": [
+        "Class 10 → Focus on Mathematics & Science",
+        "Class 12 → Choose PCM, prepare for JEE/Entrance exams",
+        "College → B.Tech/B.E. in chosen branch",
+        "Internships → Work on coding/engineering projects",
+        "Career Start → Junior Engineer / Developer",
+        "Growth → Senior Engineer → Tech Lead → Manager"
+      ],
+      "Doctor": [
+        "Class 10 → Focus on Biology & Chemistry",
+        "Class 12 → Choose PCB, prepare for NEET",
+        "College → MBBS + Internship",
+        "Career Start → Junior Doctor",
+        "Growth → Specialist → Surgeon → Medical Director"
+      ],
+      "Artist": [
+        "Class 10 → Focus on Arts & Creativity subjects",
+        "Class 12 → Choose Arts/Design stream",
+        "College → Fine Arts/Design/Animation courses",
+        "Projects → Build creative portfolio",
+        "Career Start → Junior Designer/Artist",
+        "Growth → Senior Artist → Creative Director"
+      ],
+      "Entrepreneur": [
+        "Class 10 → Focus on Business/Economics",
+        "Class 12 → Choose Commerce or any stream",
+        "College → BBA/MBA or Startup incubation",
+        "Projects → Build startup ideas, join clubs",
+        "Career Start → Start your own venture",
+        "Growth → Scale company → Angel Investor"
+      ],
+      "Teacher": [
+        "Class 10 → Focus on Literature & Social Sciences",
+        "Class 12 → Choose Arts/Science depending on subject",
+        "College → B.Ed/M.Ed with specialization",
+        "Internships → Teaching assistant roles",
+        "Career Start → School/College Teacher",
+        "Growth → Senior Teacher → Principal/Professor"
+      ],
+      // 🔹 Added 10th class roadmaps
+      "Science": [
+        "Class 10 → Focus on Physics, Chemistry, Math, Biology",
+        "Class 12 → Choose PCM/PCB depending on interest",
+        "College → B.Sc, B.Tech, MBBS, or other Science degrees",
+        "Internships → Research projects, lab training",
+        "Career Start → Scientist / Engineer / Doctor pathways",
+        "Growth → Research Head → Innovator → Industry Leader"
+      ],
+      "Commerce": [
+        "Class 10 → Build basics in Economics & Math",
+        "Class 12 → Choose Commerce stream",
+        "College → B.Com, BBA, CA, CFA",
+        "Internships → Finance, accounting, business projects",
+        "Career Start → Accountant / Business Analyst",
+        "Growth → Manager → CFO → Entrepreneur"
+      ],
+      "Arts": [
+        "Class 10 → Focus on Literature, History, Political Science",
+        "Class 12 → Choose Arts/Humanities",
+        "College → BA, Fine Arts, Journalism, Psychology",
+        "Projects → Creative writing, theater, art portfolio",
+        "Career Start → Artist / Journalist / Teacher",
+        "Growth → Senior roles in Arts, Media, Education"
+      ],
+      "Diploma": [
+        "Class 10 → Focus on practical and technical skills",
+        "After Class 10 → Polytechnic diploma in chosen field",
+        "Internships → Industry training during diploma",
+        "Career Start → Technician / Junior Engineer",
+        "Growth → Engineer → Supervisor → Manager"
+      ]
+    };
+
+    function submitAnswers() {
+      const answers = [];
+      const qCount = document.querySelectorAll("#questionForm .question").length;
+      for (let i = 0; i < qCount; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (!selected) {
+          alert("Please answer all questions.");
+          return;
+        }
+        answers.push(selected.value.toLowerCase());
+      }
+
+      let careers = [];
+      let scores = [];
+
+      if (selectedClass === "10th") {
+        careers = ["Science", "Commerce", "Arts", "Diploma"];
+        scores = new Array(careers.length).fill(0);
+
+        answers.forEach(ans => {
+          if (["science", "math", "experiments", "logical thinking", "robots", "calculator", "science fair", "microscope", "sci-fi", "inventing something", "math model"].includes(ans)) scores[0]++;
+          if (["economics", "handling money", "leadership", "budgets", "business idea", "planning", "finance club", "cash register", "business dramas", "running a shop"].includes(ans)) scores[1]++;
+          if (["literature", "writing stories", "communication", "art", "drawing", "creativity", "poster making", "art club", "paintings", "paintbrush", "creating an artwork", "artistic"].includes(ans)) scores[2]++;
+          if (["technical", "solving problems", "drawing", "drama", "science fair", "math", "calculator", "robots"].includes(ans)) scores[3]++;
+        });
+
+      } else {
+        careers = [
+          "Engineer", "Doctor", "Artist", "Entrepreneur", "Teacher",
+          "Writer", "Psychologist", "Lawyer", "Scientist", "Software Developer",
+          "Accountant", "Graphic Designer", "Journalist", "Social Worker", "Architect"
+        ];
+        scores = new Array(careers.length).fill(0);
+
+        answers.forEach(ans => {
+          if (["math", "solving problems", "engineering", "technical", "tech lead", "innovation", "build an app", "coding", "tech trends"].includes(ans)) scores[0]++;
+          if (["biology", "clinic", "doctor", "helping others", "caregiver", "medical news", "volunteering", "cure a disease", "medicine", "saving lives"].includes(ans)) scores[1]++;
+          if (["drawing", "art", "studio", "creativity", "artist", "imaginative", "creative work", "paint a masterpiece", "design", "art ideas", "creative designer"].includes(ans)) scores[2]++;
+          if (["businessperson", "money", "economics", "office", "leadership", "manager", "startup tips", "presenting", "start a company", "success stories"].includes(ans)) scores[3]++;
+          if (["explaining ideas", "classroom", "teacher", "listener", "education", "teach a class", "tutor", "teaching hacks"].includes(ans)) scores[4]++;
+          if (["literature", "writing stories", "writer", "writing", "novels"].includes(ans)) scores[5]++;
+          if (["sociology", "psychologist", "empathy", "communication", "listener", "social worker", "helping others"].includes(ans)) scores[6]++;
+          if (["history", "lawyer", "debate", "argument"].includes(ans)) scores[7]++;
+          if (["science", "experiments", "lab", "scientist"].includes(ans)) scores[8]++;
+          if (["technology", "software", "coding", "developer", "tech trends", "build an app"].includes(ans)) scores[9]++;
+          if (["accounts", "money", "accountant", "budget", "planning"].includes(ans)) scores[10]++;
+          if (["design", "graphic designer", "creativity", "art", "studio", "creative designer"].includes(ans)) scores[11]++;
+          if (["news", "writing", "reporting", "journalist"].includes(ans)) scores[12]++;
+          if (["empathy", "helping others", "community", "social worker"].includes(ans)) scores[13]++;
+          if (["design", "architecture", "building", "drawing", "structure", "architect"].includes(ans)) scores[14]++;
+        });
+      }
+
+      // ✅ Get top 3 careers
+      const rankedCareers = careers
+        .map((career, i) => ({ career, score: scores[i] }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);
+
+      const topCareers = rankedCareers.map(item => item.career);
+      const topScores = rankedCareers.map(item => item.score);
+
+      submitTest(topScores, topCareers);
+
+      // Show results
+      let suggestion = "Top Career Suggestions:\n";
+      rankedCareers.forEach((item, idx) => {
+        suggestion += `${idx + 1}. ${item.career} (Score: ${item.score})\n`;
+      });
+
+      document.getElementById("questionPage").classList.add("hidden");
+      document.getElementById("resultPage").classList.remove("hidden");
+      document.getElementById("careerResult").innerText = suggestion;
+
+      // Show roadmap for top career
+      const roadmapList = document.getElementById("roadmapList");
+      roadmapList.innerHTML = "";
+
+      const topCareer = rankedCareers[0].career;
+      if (careerRoadmaps[topCareer]) {
+        careerRoadmaps[topCareer].forEach(step => {
+          const li = document.createElement("li");
+          li.style.margin = "10px 0";
+          li.style.padding = "10px";
+          li.style.background = "#f4f6f9";
+          li.style.borderLeft = "4px solid #2196f3";
+          li.style.borderRadius = "6px";
+          li.innerText = step;
+          roadmapList.appendChild(li);
+        });
+      } else {
+        roadmapList.innerHTML = `<li>No roadmap available for ${topCareer} yet.</li>`;
+      }
+
+      // Chart rendering
+      const ctx = document.getElementById('resultChart').getContext('2d');
+      if (chartInstance) chartInstance.destroy();
+
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: careers,
+          datasets: [{
+            label: 'Aptitude Score',
+            data: scores,
+            backgroundColor: [
+              '#42a5f5', '#66bb6a', '#ffa726', '#ab47bc', '#ef5350',
+              '#26a69a', '#5c6bc0', '#ec407a', '#7e57c2', '#789262',
+              '#ffca28', '#8d6e63', '#26c6da', '#9ccc65', '#ff7043'
+            ],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: { y: { beginAtZero: true, precision: 0 } }
+        }
+      });
+    }
+
+    function goToNextPage() {
+      window.location.href = "/dashboard";
+    }
+  </script>
+</body>
+</html>

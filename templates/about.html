@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="CareerBuddy – AI-powered career guidance with personalised, data-driven insights." />
+  <title>About Us | CareerBuddy</title>
+
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #006064;
+      --secondary: #00acc1;
+      --bg: #f5f7fa;
+      --text: #333333;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+      color: #cfd8dc;
+    }
+
+    nav.navbar {
+      background: var(--secondary);
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 1rem 0;
+      border-bottom: 2px solid #b2ebf2;
+      flex-wrap: wrap;
+    }
+
+    nav.navbar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.3s ease, transform 0.2s;
+    }
+
+    nav.navbar a:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: scale(1.05);
+    }
+
+    nav.navbar a.active {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .hero {
+      background: #ffffff;
+      padding: 3rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.25rem;
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .cta-btn, .back-btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 1.5rem 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .cta-btn:hover,
+    .back-btn:hover {
+      background: #004d56;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+
+    .section {
+      margin-top: 3rem;
+    }
+
+    .section h2 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .section h2::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 10px;
+      height: 10px;
+      background: var(--secondary);
+      border-radius: 50%;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 1.5rem;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .feature-card i {
+      font-size: 2rem;
+      color: var(--secondary);
+      margin-bottom: 0.8rem;
+    }
+
+    .feature-card h4 {
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+    }
+
+    .team {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .member {
+      flex: 1 1 280px;
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    footer {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: center;
+      padding: 1rem 0;
+      margin-top: 3rem;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 600px) {
+      nav.navbar {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .team {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><i class="fas fa-user-graduate"></i> About CareerBuddy</h1>
+  <p>Empowering Smart Career Choices with AI</p>
+</header>
+
+<nav class="navbar">
+  <a href="/home"><i class="fas fa-house-user"></i><span>Home</span></a>
+  <a href="/chatbot"><i class="fas fa-comments"></i><span>Chatbot</span></a>
+  <a href="/about" class="active"><i class="fas fa-circle-info"></i><span>About</span></a>
+  <a href="/contact"><i class="fas fa-envelope"></i><span>Contact</span></a>
+</nav>
+
+<main class="container">
+
+  <!-- Flash message display -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div style="text-align: center; margin-top: 1rem;">
+        {% for category, message in messages %}
+          <p style="color: red; font-weight: bold;">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Your Virtual Career Advisor</h1>
+    <p><i class="fas fa-lightbulb"></i> CareerBuddy uses cutting-edge AI to guide students and professionals through informed, confident decisions 24/7.</p>
+
+    {% if username %}
+      <p>Welcome, {{ username }}!</p>
+      <button class="cta-btn" onclick="window.location.href='/dashboard'">
+        <i class="fas fa-user-plus"></i> Start
+      </button>
+    {% else %}
+    
+    {% endif %}
+  </section>
+
+  <!-- Features -->
+  <section class="section">
+    <h2><i class="fas fa-star"></i> Platform Highlights</h2>
+    <div class="features">
+      <div class="feature-card">
+        <i class="fas fa-robot"></i>
+        <h4>Smart Chatbot</h4>
+        <p>Get real-time, personalized guidance powered by DeepSeek & GPT.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-chart-line"></i>
+        <h4>Progress Tracking</h4>
+        <p>Monitor your performance and aptitude results in one place.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-lock"></i>
+        <h4>Secure Access</h4>
+        <p>Your data stays safe with encrypted login and user roles.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-headset"></i>
+        <h4>Dedicated Support</h4>
+        <p>We’re here to help via integrated forms and email support.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="section">
+    <h2><i class="fas fa-bullseye"></i> Our Mission</h2>
+    <p>To democratize high-quality career counseling and help every learner unlock their true potential with confidence and clarity.</p>
+  </section>
+
+  <!-- Tech Stack -->
+  <section class="section">
+    <h2><i class="fas fa-code"></i> Technology Stack</h2>
+    <ul>
+      <li><i class="fas fa-brain"></i> AI Models: DeepSeek + OpenAI GPT</li>
+      <li><i class="fas fa-server"></i> Backend: Python (Flask)</li>
+      <li><i class="fas fa-desktop"></i> Frontend: HTML5, CSS3, JavaScript</li>
+      <li><i class="fas fa-database"></i> Database: SQLite (lightweight & secure)</li>
+    </ul>
+  </section>
+
+  <!-- Team -->
+  <section class="section">
+    <h2><i class="fas fa-people-group"></i> Meet the Team</h2>
+    <div class="team">
+      <div class="member">
+        <h3><i class="fas fa-user-tie"></i> Sakshi Ghorpade</h3>
+        <p>Founder & Lead Developer</p>
+        <p>Driven by a passion for education and innovation, Sakshi leads the development of AI-based tools that empower students to achieve their goals.</p>
+      </div>
+      <div class="member">
+        <h3><i class="fas fa-users"></i> Community Contributors</h3>
+        <p>Our growing network of mentors, educators, and developers continuously enrich the CareerBuddy ecosystem.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Back Button -->
+  <div style="text-align: center;">
+    <button class="back-btn" onclick="window.location.href='/home'">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </button>
+  </div>
+
+</main>
+
+<footer>
+  &copy; 2025 CareerBuddy | Built with ❤️ using AI & Flask
+</footer>
+
+</body>
+</html>

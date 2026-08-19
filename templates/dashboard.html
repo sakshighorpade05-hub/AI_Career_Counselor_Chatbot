@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - AI Career Counselor</title>
+
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* Force cards to stay in one row if space allows */
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 15px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+
+.features::-webkit-scrollbar {
+  height: 8px;
+}
+.features::-webkit-scrollbar-thumb {
+  background: #00acc1;
+  border-radius: 10px;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: 15px;
+  padding: 25px 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+  min-width: 250px; /* ✅ Forces card width to ensure horizontal alignment */
+  flex-shrink: 0;    /* ✅ Prevents shrinking on narrow screens */
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card h3::before {
+  display: inline-block;
+  margin-right: 6px;
+}
+.card:nth-child(1) h3::before { content: "🗺️"; }
+.card:nth-child(2) h3::before { content: "🧠"; }
+.card:nth-child(3) h3::before { content: "🤖"; }
+.card:nth-child(4) h3::before { content: "📬"; }
+
+.card:nth-child(1) h3::before { content: "🗺️"; }
+.card:nth-child(2) h3::before { content: "🧠"; }
+.card:nth-child(3) h3::before { content: "🤖"; }
+.card:nth-child(4) h3::before { content: "📬"; }
+
+    :root {
+      --bg-color: #f0f9ff;
+      --text-color: #222;
+      --card-bg: #fff;
+      --header-bg: linear-gradient(to right, #00acc1, #007c91);
+      --nav-bg: #006064;
+      --footer-bg: #00acc1;
+      --accent: #00796b;
+    }
+
+    body.dark-mode {
+      --bg-color: #121212;
+      --text-color: #e0e0e0;
+      --card-bg: #1e1e1e;
+      --header-bg: linear-gradient(to right, #1f1f1f, #2c2c2c);
+      --nav-bg: #222;
+      --footer-bg: #1f1f1f;
+      --accent: #4db6ac;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    header {
+      background: var(--header-bg);
+      color: white;
+      padding: 30px 40px;
+      text-align: center;
+    }
+
+    nav {
+      background-color: var(--nav-bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #ffeb3b;
+    }
+
+    .toggle-btn {
+      background: #eee;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .main-content {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .main-content h2 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 15px;
+      padding: 25px 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card i {
+      font-size: 2rem;
+      color: #00838f;
+    }
+
+    .card h3 {
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--text-color);
+      font-size: 0.95rem;
+    }
+
+    .tip-of-day {
+      background-color: #fff3cd;
+      color: #856404;
+      border-left: 5px solid #ffc107;
+      padding: 12px 20px;
+      margin: 20px auto 40px;
+      max-width: 700px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: var(--footer-bg);
+      color: white;
+      font-size: 0.95rem;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Welcome to AI Career Counselor</h1>
+    <p>Your smart guide for career planning and future success</p>
+  </header>
+
+  <nav>
+    <div>
+      <a href="/home">Home</a>
+      <a href="/logout">Logout</a>
+    </div>
+    <div class="toggle-btn" onclick="toggleMode()">🌓 Toggle Mode</div>
+  </nav>
+
+  <div class="main-content">
+    <h2>Explore Your Future with Confidence</h2>
+    <p>Our AI-powered platform helps you discover ideal career paths with tests, guidance, and expert support.</p>
+
+    <!-- Tip of the Day -->
+    <div class="tip-of-day" id="tipBox">
+      💡 <strong>Tip of the Day:</strong> "Always choose a career aligned with your strengths, not just trends."
+    </div>
+
+    <div class="features">
+      <div class="card">
+        <i class="fas fa-map-signs"></i>
+        <h3><a href="/career_roadmap">Career Roadmap</a></h3>
+        <p>Get personalized steps based on your stream and interest areas.</p>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-brain"></i>
+        <h3><a href="/test">Aptitude Test</a></h3>
+        <p>Discover careers matching your natural skills and personality.</p>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-robot"></i>
+        <h3><a href="/chatbot">AI Chat Counselor</a></h3>
+        <p>Ask career questions and get instant, smart guidance 24/7.</p>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-robot"></i>
+        <h3><a href="/video">Career videos</a></h3>
+        <p>Explore guidance videos to plan your career journey.</p>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-envelope"></i>
+        <h3><a href="/contact">Contact Us</a></h3>
+        <p>Reach out for support or share feedback with our team.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 CareerGuide Pro. All rights reserved.
+  </footer>
+
+  <script>
+    // 🌙 Dark/Light Mode Toggle
+    function toggleMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    // 💡 Tip of the Day (Random)
+    const tips = [
+      "Always choose a career aligned with your strengths, not just trends.",
+      "Soft skills like communication are just as important as technical ones.",
+      "Keep learning! New skills keep your career flexible and future-proof.",
+      "Build your personal brand through LinkedIn and GitHub.",
+      "Network early – many jobs come from referrals, not applications.",
+      "Take small internships early to explore different roles.",
+      "Don’t be afraid to switch paths – it's never too late to realign."
+    ];
+
+    const randomTip = tips[Math.floor(Math.random() * tips.length)];
+    document.getElementById("tipBox").innerHTML = `💡 <strong>Tip of the Day:</strong> "${randomTip}"`;
+  </script>
+</body>
+</html>

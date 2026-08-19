@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Get Started | AI Career Counselor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #004080;
+      --accent: #3399ff;
+      --danger: #ff4d4d;
+      --danger-hover: #cc0000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('{{ url_for("static", filename="images/image9.png") }}') center center / cover no-repeat fixed;
+    }
+
+    .header {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+    }
+
+    .logout-btn {
+      background-color: var(--danger);
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      font-size: 0.95em;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 12px rgba(255, 77, 77, 0.4);
+    }
+
+    .logout-btn:hover {
+      background-color: var(--danger-hover);
+    }
+
+    .container {
+      position: relative;
+      text-align: center;
+      padding: 60px 40px;
+      border-radius: 25px;
+      max-width: 760px;
+      width: 100%;
+      animation: fadeIn 1s ease-in-out;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      z-index: -1;
+      border-radius: 25px;
+    }
+
+    h1 {
+      font-size: 3.25em;
+      margin-bottom: 20px;
+      color: #ffffff;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    p {
+      font-size: 1.25em;
+      margin-bottom: 40px;
+      color: #f0f0f0;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+      line-height: 1.8em;
+    }
+
+    .btn {
+      background: linear-gradient(to right, #3399ff, #0066cc);
+      color: white;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 35px;
+      font-size: 1.1em;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(0, 102, 204, 0.3);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(to right, #007acc, #005bb5);
+      box-shadow: 0 10px 30px rgba(0, 102, 204, 0.5);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2.2em;
+      }
+
+      p {
+        font-size: 1.05em;
+      }
+
+      .btn {
+        font-size: 1em;
+        padding: 12px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- About Button -->
+  <div class="header">
+    <a href="/about" class="btn">About</a>
+  </div>
+
+  <!-- Main Container -->
+  <div class="container">
+    <h1>Welcome to Your Career Journey!</h1>
+    <p>
+      Discover the perfect career fit for you with help from our smart, AI-powered career counselor.
+      Get personalized suggestions, explore future options, and start building a roadmap to your dream profession.
+      <br><br>
+      Your future is not a matter of chance; it's a matter of choice – and the first step begins here.
+      Dive into your journey of growth, discovery, and success with confidence and clarity.
+    </p>
+    <a href="/home" class="btn">Let's Begin</a>
+  </div>
+
+</body>
+</html>

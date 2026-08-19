@@ -1,0 +1,15 @@
+.env
+venv/
+__pycache__/
+*.pyc
+
+# SQLite database
+*.db
+
+# SQLite tools
+*.exe
+sqlite/
+
+# IDE
+.vscode/
+.idea/

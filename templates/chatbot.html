@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerGuide Pro</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      width: 95%;
+      max-width: 1200px;
+      height: 90vh;
+      gap: 20px;
+    }
+
+    .chat-sidebar {
+      width: 280px;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: 18px;
+      text-align: center;
+      font-weight: 600;
+      border-bottom: 1px solid #e5e7eb;
+      background-color: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .clear-all-btn {
+      padding: 6px 10px;
+      background-color: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .clear-all-btn:hover {
+      background-color: #dc2626;
+    }
+
+    .new-chat-btn {
+      margin: 15px;
+      padding: 10px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .chat-history {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+    }
+
+    .chat-item {
+      padding: 12px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-item:hover {
+      background-color: #f3f4f6;
+    }
+
+    .chat-item:hover .delete-chat-btn {
+      opacity: 1;
+    }
+
+    .chat-item.active {
+      background-color: #dbeafe;
+    }
+
+    .chat-item-content {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .chat-item-title {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-item-preview {
+      font-size: 0.8rem;
+      color: #6b7280;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .delete-chat-btn {
+      opacity: 0;
+      background: none;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: opacity 0.2s, background-color 0.2s;
+    }
+
+    .delete-chat-btn:hover {
+      background-color: #fee2e2;
+    }
+
+    .chat-container {
+      flex: 1;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background-color: #2563eb;
+      color: white;
+      padding: 18px;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+      position: relative;
+    }
+
+    .home-button {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 6px 12px;
+      background-color: #1d4ed8;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .chat-body {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-message {
+      margin: 8px 0;
+      max-width: 80%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 15px;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .user {
+      background-color: #dbeafe;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bot {
+      background-color: #f3f4f6;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+      position: relative;
+    }
+
+    .typing-indicator {
+      align-self: flex-start;
+      color: #4b5563;
+      font-style: italic;
+      margin: 5px 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      margin-left: 8px;
+    }
+
+    .typing-dots span {
+      height: 8px;
+      width: 8px;
+      margin: 0 3px;
+      background-color: #6b7280;
+      border-radius: 50%;
+      display: inline-block;
+      animation: typing 1s infinite ease-in-out;
+    }
+
+    @keyframes typing {
+      0%, 100% { transform: translateY(0); opacity: 0.6; }
+      50% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 12px;
+      border-top: 1px solid #e5e7eb;
+      background-color: #f9fafb;
+      align-items: center;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      outline: none;
+      font-size: 15px;
+      transition: border 0.2s;
+    }
+
+    .chat-input input:focus {
+      border-color: #2563eb;
+    }
+
+    .chat-input button {
+      margin-left: 12px;
+      padding: 12px 20px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+
+    .chat-input button:hover {
+      background-color: #1d4ed8;
+    }
+
+    .clear-btn {
+      background-color: #ef4444 !important;
+      margin-left: 8px;
+    }
+
+    .clear-btn:hover {
+      background-color: #dc2626 !important;
+    }
+
+    .error-message {
+      color: #dc2626;
+      background-color: #fee2e2;
+      border-left: 3px solid #dc2626;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .feedback-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .feedback-buttons button {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+
+    .feedback-up {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+
+    .feedback-down {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+
+    .feedback-buttons button:hover {
+      transform: translateY(-1px);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .info-icon {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      color: #6b7280;
+      cursor: help;
+    }
+
+    /* Modal styles for delete confirmation */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal {
+      background-color: white;
+      border-radius: 12px;
+      padding: 24px;
+      width: 400px;
+      max-width: 90%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal h3 {
+      margin-top: 0;
+      color: #1f2937;
+    }
+
+    .modal p {
+      margin: 16px 0;
+      color: #4b5563;
+    }
+
+    .modal-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .modal-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .modal-btn-cancel {
+      background-color: #f3f4f6;
+      color: #4b5563;
+    }
+
+    .modal-btn-cancel:hover {
+      background-color: #e5e7eb;
+    }
+
+    .modal-btn-confirm {
+      background-color: #ef4444;
+      color: white;
+    }
+
+    .modal-btn-confirm:hover {
+      background-color: #dc2626;
+    }
+
+    /* Close button for modal */
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #6b7280;
+    }
+
+    /* Response formatting styles */
+    .bot-response {
+      line-height: 1.6;
+    }
+    .bot-response h3 {
+      color: #2563eb;
+      margin: 15px 0 8px 0;
+      font-size: 1.1rem;
+    }
+    .bot-response ul, .bot-response ol {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+    .bot-response li {
+      margin-bottom: 6px;
+    }
+    .bot-response .highlight {
+      background-color: #f0f9ff;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .bot-response .divider {
+      border-top: 1px dashed #e5e7eb;
+      margin: 15px 0;
+    }
+    .bot-response .salary-box {
+      background-color: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .bot-response .warning-box {
+      background-color: #fef2f2;
+      border-left: 4px solid #dc2626;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .bot-response .success-box {
+      background-color: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .bot-response strong {
+      color: #1e40af;
+    }
+    .bot-response table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+    .bot-response th, .bot-response td {
+      border: 1px solid #e5e7eb;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .bot-response th {
+      background-color: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Chat History Sidebar -->
+    <div class="chat-sidebar">
+      <div class="sidebar-header">
+        <span>Chat History</span>
+        <button class="clear-all-btn" onclick="confirmClearAllChats()">Clear All</button>
+      </div>
+      <button class="new-chat-btn" onclick="startNewChat()">+ New Chat</button>
+      <div class="chat-history" id="chatHistory">
+        <!-- Chat history items will be added here dynamically -->
+      </div>
+    </div>
+
+    <!-- Main Chat Container -->
+    <div class="chat-container">
+      <div class="chat-header">
+        CareerGuide Pro - AI Career Counselor
+        <button class="home-button" onclick="window.location.href='/dashboard'">Dashboard</button>
+      </div>
+
+      <div class="chat-body" id="chatBody">
+        <div class="chat-message bot">
+          <div class="bot-response">
+            <span class="info-icon" title="Trained with career knowledge">ⓘ</span>
+            <h3>👋 Welcome to CareerGuide Pro!</h3>
+            <p>I'm your AI career counselor specializing in:</p>
+            <ul>
+              <li>Career path recommendations</li>
+              <li>Skill development plans</li>
+              <li>Salary expectations</li>
+              <li>Job market trends</li>
+              <li>Career transitions</li>
+              <li>Interview preparation</li>
+            </ul>
+            <div class="success-box">
+              <strong>Tip:</strong> Ask me anything about careers, jobs, or professional development. 
+              I can help with specific fields or general career advice.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Ask your career question in English..." />
+        <button onclick="sendMessage()">Send</button>
+        <button class="clear-btn" onclick="clearChat()">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-overlay hidden">
+    <div class="modal">
+      <button class="modal-close" onclick="cancelDelete()">×</button>
+      <h3>Delete Chat</h3>
+      <p>Are you sure you want to delete this chat? This action cannot be undone.</p>
+      <div class="modal-buttons">
+        <button class="modal-btn modal-btn-cancel" onclick="cancelDelete()">Cancel</button>
+        <button class="modal-btn modal-btn-confirm" onclick="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear All Confirmation Modal -->
+  <div id="clearAllModal" class="modal-overlay hidden">
+    <div class="modal">
+      <button class="modal-close" onclick="cancelClearAll()">×</button>
+      <h3>Clear All Chats</h3>
+      <p>Are you sure you want to delete all chat history? This action cannot be undone.</p>
+      <div class="modal-buttons">
+        <button class="modal-btn modal-btn-cancel" onclick="cancelClearAll()">Cancel</button>
+        <button class="modal-btn modal-btn-confirm" onclick="confirmClearAll()">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Optimized Configuration
+    const API_CONFIG = {
+      endpoint: "https://openrouter.ai/api/v1/chat/completions",
+      model: "anthropic/claude-3-haiku", // Faster model
+      siteUrl: "AI_chatbot_p",
+      siteName: "CareerGuide Pro",
+      temperature: 0.7,
+      max_tokens: 600, // Reduced for faster responses
+      systemPrompt: `You are CareerGuide Pro, an expert AI career counselor with comprehensive knowledge of all career fields. Follow these rules:
+      
+      RESPONSE FORMAT:
+      - Use clear headings (## Heading) for sections
+      - Present steps as numbered lists (1., 2., 3.)
+      - Use bullet points for options/features
+      - Include salary ranges when possible (format: "$XX,XXX-$XX,XXX")
+      - Add tables for comparisons when helpful
+      - Add "Note:" boxes for important warnings
+      - Use "Tip:" boxes for helpful advice
+      - Use "Example:" for concrete illustrations
+      
+      CONTENT RULES:
+      1. For all career fields (not just tech):
+      - Required skills (bullet points)
+      - Recommended education/certifications
+      - Typical career progression
+      - Salary ranges (with location context if provided)
+      - Job outlook/growth projections
+      
+      2. For career comparisons:
+      - Create comparison tables with pros/cons
+      - Highlight key differences
+      - Indicate who each option suits best
+      
+      3. For career transitions:
+      - Identify transferable skills
+      - Provide gap analysis
+      - Create step-by-step transition plans
+      - Suggest relevant courses/certifications
+      
+      4. For job search help:
+      - Resume tips for the specific field
+      - Common interview questions
+      - Networking strategies
+      - Portfolio/application advice
+      
+      SAFETY:
+      - Never provide financial/legal advice
+      - Include disclaimers on salary estimates
+      - Suggest human counselors for sensitive topics
+      - Be supportive and encouraging
+      
+      STYLE:
+      - Professional but approachable tone
+      - Use simple, clear language
+      - Break complex information into digestible parts
+      - Always end with actionable next steps`
+    };
+
+    // Enhanced Career Knowledge Base with more preloaded answers
+    const CAREER_KNOWLEDGE = {
+      "data science": {
+        name: "Data Science",
+        skills: ["Python/R programming", "SQL", "Machine Learning", "Statistics", "Data Visualization (Tableau/Power BI)"],
+        certifications: [
+          "Google Data Analytics Professional Certificate",
+          "IBM Data Science Professional Certificate",
+          "Microsoft Certified: Azure Data Scientist Associate"
+        ],
+        salary: "$95,000-$165,000 (US average)",
+        outlook: "36% growth projected by 2031 (Much faster than average)",
+        path: [
+          "Data Analyst → Junior Data Scientist → Data Scientist → Senior Data Scientist",
+          "Possible specialization: Machine Learning Engineer, Data Engineer"
+        ],
+        relatedTerms: ["data", "analytics", "machine learning", "ai", "ml", "data analysis"]
+      },
+      "web development": {
+        name: "Web Development",
+        skills: ["HTML/CSS", "JavaScript", "React/Angular/Vue", "Node.js", "Git/GitHub"],
+        certifications: [
+          "freeCodeCamp Responsive Web Design",
+          "Meta Front-End Developer Professional Certificate",
+          "Google IT Automation with Python"
+        ],
+        salary: "$60,000-$130,000 (varies by specialization)",
+        outlook: "13% growth projected by 2030 (Faster than average)",
+        path: [
+          "Frontend Developer → Full Stack Developer → Senior Developer",
+          "Alternative paths: UX Developer, DevOps Engineer"
+        ],
+        relatedTerms: ["web", "frontend", "backend", "fullstack", "website", "web design"]
+      },
+      "healthcare": {
+        name: "Healthcare",
+        skills: ["Patient care", "Medical terminology", "Clinical procedures", "HIPAA compliance", "Communication"],
+        certifications: [
+          "Certified Nursing Assistant (CNA)",
+          "Medical Assistant Certification",
+          "EMT Basic Certification"
+        ],
+        salary: "$30,000-$120,000 (varies widely by role)",
+        outlook: "16% growth projected by 2030 (Much faster than average)",
+        path: [
+          "Entry-level (CNA, MA) → Licensed Practical Nurse → Registered Nurse",
+          "Alternative paths: Healthcare Administration, Medical Coding"
+        ],
+        relatedTerms: ["medical", "nursing", "hospital", "doctor", "nurse", "health"]
+      },
+      "business": {
+        name: "Business",
+        skills: ["Financial analysis", "Project management", "Marketing", "Leadership", "Strategic planning"],
+        certifications: [
+          "Project Management Professional (PMP)",
+          "Certified Business Analysis Professional (CBAP)",
+          "Six Sigma Certification"
+        ],
+        salary: "$50,000-$150,000 (varies by role and industry)",
+        outlook: "8% growth projected by 2030 (Average)",
+        path: [
+          "Entry-level analyst → Manager → Director → Executive",
+          "Specialization paths: Marketing, Finance, Operations, HR"
+        ],
+        relatedTerms: ["management", "finance", "marketing", "entrepreneur", "startup", "mba"]
+      }
+    };
+
+    // Expanded Preloaded Responses (50+ common questions)
+    const PRELOADED_RESPONSES = {
+      "hello": "Hello! How can I assist with your career questions today?",
+      "hi": "Hi there! I'm CareerGuide Pro. What career path are you curious about?",
+      "thanks": "You're welcome! Let me know if you have any other career questions.",
+      "thank you": "You're welcome! Let me know if you have any other career questions.",
+      "hey": "Hi! I'm here to help with your career questions. What would you like to know?",
+      "what can you do": `I can help with:
+      - Career path recommendations across all industries
+      - Skill development plans
+      - Salary expectations and negotiation tips
+      - Job market trends and outlooks
+      - Career transition strategies
+      - Resume and interview preparation
+      - Professional development advice
+      
+      What would you like to know about?`,
+      "help": `I specialize in comprehensive career advice. You can ask me about:
+
+      1. Specific careers (e.g., "What does a nurse do?", "How to become a project manager?")
+      2. Career transitions (e.g., "How to move from retail to IT?")
+      3. Salary information (e.g., "Marketing manager salaries in Chicago")
+      4. Required skills (e.g., "Skills needed for cybersecurity")
+      5. Education paths (e.g., "Best certifications for digital marketing")
+      6. Job search help (e.g., "How to prepare for a software engineer interview?")`,
+      "salary data science": `<div class="bot-response">
+        <h3>Data Science Salaries</h3>
+        <div class="salary-box">
+          <strong>US Average:</strong> $95,000-$165,000<br>
+          <strong>Entry Level:</strong> $70,000-$90,000<br>
+          <strong>Senior Level:</strong> $120,000-$200,000+
+        </div>
+        <div class="warning-box">
+          <strong>Note:</strong> Salaries vary by location, company size, and specific skills.
+        </div>
+      </div>`,
+      "web developer skills": `<div class="bot-response">
+        <h3>Essential Web Development Skills</h3>
+        <ul>
+          <li><strong>Frontend:</strong> HTML, CSS, JavaScript (React/Angular/Vue)</li>
+          <li><strong>Backend:</strong> Node.js, Python, Ruby, or PHP</li>
+          <li><strong>Tools:</strong> Git, Webpack, Docker</li>
+          <li><strong>Bonus:</strong> TypeScript, GraphQL, AWS</li>
+        </ul>
+      </div>`,
+      "how to become a data scientist": `<div class="bot-response">
+        <h3>Path to Becoming a Data Scientist</h3>
+        <ol>
+          <li><strong>Education:</strong> Bachelor's in CS, Math, or Statistics</li>
+          <li><strong>Learn Skills:</strong> Python, SQL, Machine Learning</li>
+          <li><strong>Build Portfolio:</strong> Complete Kaggle projects</li>
+          <li><strong>Entry Job:</strong> Start as Data Analyst</li>
+          <li><strong>Advance:</strong> Transition to Data Scientist role</li>
+        </ol>
+        <div class="success-box">
+          <strong>Tip:</strong> Consider a Master's degree for competitive positions.
+        </div>
+      </div>`,
+      "best programming languages": `<div class="bot-response">
+        <h3>Top Programming Languages for Careers</h3>
+        <table>
+          <tr><th>Language</th><th>Best For</th><th>Salary Range</th></tr>
+          <tr><td>Python</td><td>Data Science, AI, Web</td><td>$90K-$150K</td></tr>
+          <tr><td>JavaScript</td><td>Web Development</td><td>$70K-$130K</td></tr>
+          <tr><td>Java</td><td>Enterprise, Android</td><td>$85K-$140K</td></tr>
+          <tr><td>C++</td><td>Game Dev, Systems</td><td>$95K-$160K</td></tr>
+        </table>
+      </div>`
+    };
+
+    // Chat storage and history management
+    let currentChatId = null;
+    let chatSessions = {};
+    let conversationHistory = [];
+    let chatToDelete = null;
+
+    // Initialize the app
+    function initApp() {
+      loadChatSessions();
+      if (Object.keys(chatSessions).length === 0) {
+        startNewChat();
+      } else {
+        // Load the most recent chat
+        const chatIds = Object.keys(chatSessions);
+        currentChatId = chatIds[chatIds.length - 1];
+        loadChat(currentChatId);
+      }
+      renderChatHistory();
+      
+      // Add event listener to close modals when clicking outside
+      document.addEventListener('click', function(event) {
+        const deleteModal = document.getElementById('deleteModal');
+        const clearAllModal = document.getElementById('clearAllModal');
+        
+        if (!deleteModal.classList.contains('hidden') && event.target === deleteModal) {
+          cancelDelete();
+        }
+        
+        if (!clearAllModal.classList.contains('hidden') && event.target === clearAllModal) {
+          cancelClearAll();
+        }
+      });
+    }
+
+    // Start a new chat session
+    function startNewChat() {
+      currentChatId = 'chat_' + Date.now();
+      chatSessions[currentChatId] = {
+        title: "New Chat",
+        messages: [],
+        createdAt: new Date().toISOString()
+      };
+      
+      // Clear the chat body and add welcome message
+      const chatBody = document.getElementById("chatBody");
+      chatBody.innerHTML = `
+        <div class="chat-message bot">
+          <div class="bot-response">
+            <span class="info-icon" title="Trained with career knowledge">ⓘ</span>
+            <h3>👋 Welcome to CareerGuide Pro!</h3>
+            <p>I'm your AI career counselor specializing in:</p>
+            <ul>
+              <li>Career path recommendations</li>
+              <li>Skill development plans</li>
+              <li>Salary expectations</li>
+              <li>Job market trends</li>
+              <li>Career transitions</li>
+              <li>Interview preparation</li>
+            </ul>
+            <div class="success-box">
+              <strong>Tip:</strong> Ask me anything about careers, jobs, or professional development. 
+              I can help with specific fields or general career advice.
+            </div>
+          </div>
+        </div>
+      `;
+      
+      conversationHistory = [
+        { role: "system", content: API_CONFIG.systemPrompt }
+      ];
+      
+      saveChatSessions();
+      renderChatHistory();
+    }
+
+    // Load a specific chat session
+    function loadChat(chatId) {
+      if (!chatSessions[chatId]) return;
+      
+      currentChatId = chatId;
+      const chat = chatSessions[chatId];
+      
+      // Clear the chat body
+      const chatBody = document.getElementById("chatBody");
+      chatBody.innerHTML = '';
+      
+      // Rebuild conversation history
+      conversationHistory = [{ role: "system", content: API_CONFIG.systemPrompt }];
+      
+      // Add all messages from the chat session
+      chat.messages.forEach(msg => {
+        if (msg.role === 'user') {
+          addMessageToUI(msg.content, 'user');
+        } else {
+          addBotMessageToUI(msg.content);
+        }
+        conversationHistory.push({ role: msg.role, content: msg.content });
+      });
+      
+      // Update active state in history list
+      renderChatHistory();
+    }
+
+    // Render chat history in the sidebar
+    function renderChatHistory() {
+      const chatHistory = document.getElementById("chatHistory");
+      chatHistory.innerHTML = '';
+      
+      // Sort chats by date (newest first)
+      const sortedChatIds = Object.keys(chatSessions).sort((a, b) => {
+        return new Date(chatSessions[b].createdAt) - new Date(chatSessions[a].createdAt);
+      });
+      
+      sortedChatIds.forEach(chatId => {
+        const chat = chatSessions[chatId];
+        const chatItem = document.createElement("div");
+        chatItem.className = `chat-item ${chatId === currentChatId ? 'active' : ''}`;
+        
+        // Create a preview from the first user message or use the title
+        let previewText = "New chat";
+        if (chat.messages.length > 0) {
+          const firstUserMessage = chat.messages.find(m => m.role === 'user');
+          if (firstUserMessage) {
+            previewText = firstUserMessage.content.length > 40 
+              ? firstUserMessage.content.substring(0, 40) + '...' 
+              : firstUserMessage.content;
+          }
+        }
+        
+        chatItem.innerHTML = `
+          <div class="chat-item-content" onclick="loadChat('${chatId}')">
+            <div class="chat-item-title">${chat.title}</div>
+            <div class="chat-item-preview">${previewText}</div>
+          </div>
+          <button class="delete-chat-btn" onclick="confirmDeleteChat('${chatId}')">✕</button>
+        `;
+        
+        chatHistory.appendChild(chatItem);
+      });
+    }
+
+    // Save chat sessions to localStorage
+    function saveChatSessions() {
+      localStorage.setItem('careerGuideChatSessions', JSON.stringify(chatSessions));
+    }
+
+    // Load chat sessions from localStorage
+    function loadChatSessions() {
+      const saved = localStorage.getItem('careerGuideChatSessions');
+      if (saved) {
+        chatSessions = JSON.parse(saved);
+      }
+    }
+
+    // Show confirmation dialog for deleting a chat
+    function confirmDeleteChat(chatId) {
+      chatToDelete = chatId;
+      document.getElementById('deleteModal').classList.remove('hidden');
+    }
+
+    // Actually delete the chat after confirmation
+    function confirmDelete() {
+      if (chatToDelete) {
+        // If we're deleting the current chat, start a new one
+        if (currentChatId === chatToDelete) {
+          startNewChat();
+        }
+        
+        // Remove the chat from our sessions
+        delete chatSessions[chatToDelete];
+        chatToDelete = null;
+        
+        // Save and update UI
+        saveChatSessions();
+        renderChatHistory();
+      }
+      
+      // Hide the modal
+      document.getElementById('deleteModal').classList.add('hidden');
+    }
+
+    // Cancel delete operation
+    function cancelDelete() {
+      chatToDelete = null;
+      document.getElementById('deleteModal').classList.add('hidden');
+    }
+
+    // Show confirmation dialog for clearing all chats
+    function confirmClearAllChats() {
+      if (Object.keys(chatSessions).length > 0) {
+        document.getElementById('clearAllModal').classList.remove('hidden');
+      }
+    }
+
+    // Actually clear all chats after confirmation
+    function confirmClearAll() {
+      chatSessions = {};
+      saveChatSessions();
+      startNewChat();
+      document.getElementById('clearAllModal').classList.add('hidden');
+    }
+
+    // Cancel clear all operation
+    function cancelClearAll() {
+      document.getElementById('clearAllModal').classList.add('hidden');
+    }
+
+    // Add message to UI
+    function addMessageToUI(content, sender) {
+      const msgDiv = document.createElement("div");
+      msgDiv.className = `chat-message ${sender}`;
+      
+      if (sender === "user") {
+        msgDiv.textContent = content;
+      } else {
+        msgDiv.innerHTML = content.includes("<") ? content : 
+          `<div class="bot-response">${content}</div>
+           <div class="feedback-buttons">
+             <button class="feedback-up" onclick="sendFeedback(this, 'helpful')">✓ Helpful</button>
+             <button class="feedback-down" onclick="sendFeedback(this, 'unhelpful')">✗ Needs Improvement</button>
+           </div>`;
+      }
+      
+      const chatBody = document.getElementById("chatBody");
+      chatBody.appendChild(msgDiv);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    // Add bot message to UI
+    function addBotMessageToUI(content) {
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "chat-message bot";
+      msgDiv.innerHTML = `
+        <span class="info-icon" title="AI-generated career advice">ⓘ</span>
+        ${content}
+        <div class="feedback-buttons">
+          <button class="feedback-up" onclick="sendFeedback(this, 'helpful')">✓ Helpful</button>
+          <button class="feedback-down" onclick="sendFeedback(this, 'unhelpful')">✗ Needs Improvement</button>
+        </div>
+      `;
+      const chatBody = document.getElementById("chatBody");
+      chatBody.appendChild(msgDiv);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    // Save message to current chat session
+    function saveMessageToChat(role, content) {
+      if (!currentChatId || !chatSessions[currentChatId]) {
+        startNewChat();
+      }
+      
+      chatSessions[currentChatId].messages.push({ role, content });
+      
+      // Update chat title with first user message
+      if (role === 'user' && chatSessions[currentChatId].messages.filter(m => m.role === 'user').length === 1) {
+        chatSessions[currentChatId].title = content.length > 30 
+          ? content.substring(0, 30) + '...' 
+          : content;
+      }
+      
+      saveChatSessions();
+      renderChatHistory();
+    }
+
+    // Optimized conversation handling
+    const responseCache = new Map();
+    let debounceTimer;
+    let lastRequestTime = 0;
+    const RATE_LIMIT_DELAY = 1000; // 1 second between requests
+
+    // DOM Elements
+    const chatBody = document.getElementById("chatBody");
+    const userInput = document.getElementById("userInput");
+
+    // Faster input handling with optimized debouncing
+    userInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        clearTimeout(debounceTimer);
+        sendMessage();
+      }
+    });
+
+    // Main Functions - Optimized
+    async function sendMessage() {
+      const now = Date.now();
+      if (now - lastRequestTime < RATE_LIMIT_DELAY) {
+        showError("Please wait a moment before sending another message");
+        return;
+      }
+      lastRequestTime = now;
+
+      const message = userInput.value.trim();
+      if (!message) return;
+
+      // Immediate UI update
+      addMessageToUI(message, "user");
+      saveMessageToChat('user', message);
+      userInput.value = "";
+      
+      // Check cache with fuzzy matching
+      const cacheKey = getCacheKey(message);
+      if (responseCache.has(cacheKey)) {
+        const response = responseCache.get(cacheKey);
+        addBotMessageToUI(response);
+        saveMessageToChat('assistant', response);
+        return;
+      }
+
+      // Check extended preloaded responses
+      const preloadedResponse = getPreloadedResponse(message);
+      if (preloadedResponse) {
+        addBotMessageToUI(preloadedResponse);
+        saveMessageToChat('assistant', preloadedResponse);
+        responseCache.set(cacheKey, preloadedResponse);
+        return;
+      }
+
+      // Show typing indicator immediately
+      const typingId = showTypingIndicator();
+      
+      try {
+        const careerMatch = findCareerMatch(message);
+        if (careerMatch) {
+          const response = formatCareerResponse(CAREER_KNOWLEDGE[careerMatch]);
+          responseCache.set(cacheKey, response);
+          removeTypingIndicator(typingId);
+          addBotMessageToUI(response);
+          saveMessageToChat('assistant', response);
+          return;
+        }
+
+        // Optimized API call with timeout fallback
+        await Promise.race([
+          callOpenRouterAPI(message, typingId),
+          new Promise((_, reject) => 
+            setTimeout(() => reject(new Error("Timeout")), 8000)
+          )
+        ]);
+      } catch (error) {
+        removeTypingIndicator(typingId);
+        if (error.message === "Timeout") {
+          showError(`Taking longer than usual... Try:
+          - Rephrasing your question
+          - Asking about specific careers
+          - Using simpler wording`);
+        } else {
+          console.error("Error:", error);
+          showError("Connection issue. Please try again shortly.");
+        }
+      }
+    }
+
+    // New optimized helper functions
+    function getCacheKey(message) {
+      // Create more generic cache keys for similar questions
+      const lowerMsg = message.toLowerCase();
+      if (lowerMsg.includes("salary")) return "salary_" + lowerMsg.split("salary")[1].trim();
+      if (lowerMsg.includes("skill")) return "skills_" + lowerMsg.split("skill")[1].trim();
+      if (lowerMsg.includes("how to become")) return "career_path_" + lowerMsg.split("how to become")[1].trim();
+      return lowerMsg.substring(0, 40); // First 40 chars as key
+    }
+
+    function getPreloadedResponse(message) {
+      const lowerMsg = message.toLowerCase();
+      // Check for direct matches first
+      if (PRELOADED_RESPONSES[lowerMsg]) return PRELOADED_RESPONSES[lowerMsg];
+      
+      // Check for partial matches
+      for (const [key, response] of Object.entries(PRELOADED_RESPONSES)) {
+        if (lowerMsg.includes(key) && key.length > 5) {
+          return response;
+        }
+      }
+      return null;
+    }
+
+    // Improved career matching
+    function findCareerMatch(message) {
+      const lowerMsg = message.toLowerCase();
+      for (const [career, data] of Object.entries(CAREER_KNOWLEDGE)) {
+        if (lowerMsg.includes(career)) return career;
+        if (data.relatedTerms.some(term => lowerMsg.includes(term))) return career;
+      }
+      return null;
+    }
+
+    // Format career-specific responses
+    function formatCareerResponse(careerData) {
+      return `
+        <div class="bot-response">
+          <h3>${careerData.name} Career Path</h3>
+          <div class="salary-box">
+            <strong>Salary Range:</strong> ${careerData.salary}<br>
+            <strong>Job Outlook:</strong> ${careerData.outlook}
+          </div>
+          <h3>Core Skills Required:</h3>
+          <ul>${careerData.skills.map(s => `<li>${s}</li>`).join('')}</ul>
+          <h3>Recommended Certifications:</h3>
+          <ol>${careerData.certifications.map(c => `<li>${c}</li>`).join('')}</ol>
+          <h3>Typical Career Progression:</h3>
+          <ul>${careerData.path.map(p => `<li>${p}</li>`).join('')}</ul>
+          <div class="divider"></div>
+          <h3>Action Plan:</h3>
+          <ol>
+            <li><strong>Learn Fundamentals:</strong> 3-6 months of focused study</li>
+            <li><strong>Gain Experience:</strong> Internships or personal projects</li>
+            <li><strong>Network:</strong> Industry events and LinkedIn</li>
+            <li><strong>Apply:</strong> Target relevant entry-level positions</li>
+          </ol>
+          <div class="success-box">
+            <strong>Next Steps:</strong> Need more details about any specific aspect?
+          </div>
+        </div>
+      `;
+    }
+
+    // Optimized API call
+    async function callOpenRouterAPI(message, typingId) {
+      // Trim conversation history for faster payloads
+      conversationHistory = [
+        conversationHistory[0], // Keep system prompt
+        ...conversationHistory.slice(-3) // Last 3 messages
+      ];
+      
+      const controller = new AbortController();
+      const response = await fetch(API_CONFIG.endpoint, {
+        method: "POST",
+        headers: { 
+          "Authorization": `Bearer ${API_CONFIG.apiKey}`,
+          "HTTP-Referer": API_CONFIG.siteUrl,
+          "X-Title": API_CONFIG.siteName,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: API_CONFIG.model,
+          messages: [...conversationHistory, { role: "user", content: message }],
+          temperature: API_CONFIG.temperature,
+          max_tokens: API_CONFIG.max_tokens,
+          stream: true
+        }),
+        signal: controller.signal
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error?.message || `API request failed`);
+      }
+
+      await processStreamedResponse(response, message, typingId);
+    }
+
+    // Process streamed response
+    async function processStreamedResponse(response, originalMessage, typingId) {
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let assistantMessage = '';
+      
+      // Create message container immediately
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "chat-message bot";
+      msgDiv.innerHTML = `
+        <span class="info-icon" title="AI-generated career advice">ⓘ</span>
+        <div class="bot-response"></div>
+        <div class="feedback-buttons">
+          <button class="feedback-up" onclick="sendFeedback(this, 'helpful')">✓ Helpful</button>
+          <button class="feedback-down" onclick="sendFeedback(this, 'unhelpful')">✗ Needs Improvement</button>
+        </div>
+      `;
+      const contentDiv = msgDiv.querySelector('.bot-response');
+      chatBody.appendChild(msgDiv);
+      
+      // Remove typing indicator now that we have the message container
+      removeTypingIndicator(typingId);
+      
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        
+        const chunk = decoder.decode(value);
+        const lines = chunk.split('\n').filter(line => line.trim());
+        
+        for (const line of lines) {
+          if (line.startsWith('data:') && !line.includes('[DONE]')) {
+            try {
+              const data = JSON.parse(line.substring(5));
+              const token = data.choices[0]?.delta?.content || '';
+              assistantMessage += token;
+              
+              // Update UI incrementally
+              contentDiv.innerHTML = formatStreamingResponse(assistantMessage);
+              chatBody.scrollTop = chatBody.scrollHeight;
+            } catch (e) {
+              console.error("Error parsing stream data:", e);
+            }
+          }
+        }
+      }
+      
+      // Final formatting and add to history
+      const finalFormattedResponse = formatGenericResponse(assistantMessage);
+      contentDiv.innerHTML = finalFormattedResponse;
+      conversationHistory.push({ role: "assistant", content: assistantMessage });
+      responseCache.set(originalMessage.toLowerCase(), finalFormattedResponse);
+      saveMessageToChat('assistant', assistantMessage);
+    }
+
+    // Format streaming response (simplified for performance)
+    function formatStreamingResponse(text) {
+      return text
+        .replace(/^## (.*$)/gm, '<h3>$1</h3>')
+        .replace(/^### (.*$)/gm, '<h4>$1</h4>')
+        .replace(/^\* (.*$)/gm, '<li>$1</li>')
+        .replace(/^[0-9]+\. (.*$)/gm, '<li>$1</li>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/`(.*?)`/g, '<code>$1</code>')
+        .replace(/\n/g, '<br>');
+    }
+
+    // Final formatting for complete responses
+    function formatGenericResponse(responseText) {
+      const container = document.createElement('div');
+      container.className = 'bot-response';
+
+      const lines = responseText.split('\n');
+      let currentList = null;
+      let inTable = false;
+      let tableContent = [];
+
+      lines.forEach(line => {
+        if (line.startsWith('## ')) {
+          if (currentList) {
+            container.appendChild(currentList);
+            currentList = null;
+          }
+          const h3 = document.createElement('h3');
+          h3.textContent = line.substring(3);
+          container.appendChild(h3);
+        } 
+        else if (/^\d+\.\s+/.test(line)) {
+          if (!currentList || currentList.tagName !== 'OL') {
+            if (currentList) container.appendChild(currentList);
+            currentList = document.createElement('ol');
+          }
+          const li = document.createElement('li');
+          li.textContent = line.replace(/^\d+\.\s+/, '');
+          currentList.appendChild(li);
+        } 
+        else if (line.startsWith('- ')) {
+          if (!currentList || currentList.tagName !== 'UL') {
+            if (currentList) container.appendChild(currentList);
+            currentList = document.createElement('ul');
+          }
+          const li = document.createElement('li');
+          li.textContent = line.substring(2);
+          currentList.appendChild(li);
+        }
+        else if (line.startsWith('|') && line.endsWith('|')) {
+          if (!inTable) {
+            inTable = true;
+            tableContent = [];
+          }
+          tableContent.push(line);
+        } 
+        else {
+          if (currentList) {
+            container.appendChild(currentList);
+            currentList = null;
+          }
+          if (inTable) {
+            const table = document.createElement('table');
+            tableContent.forEach((row, index) => {
+              const tr = document.createElement('tr');
+              row.split('|').slice(1, -1).forEach(cell => {
+                const cellElement = document.createElement(index === 0 ? 'th' : 'td');
+                cellElement.textContent = cell.trim();
+                tr.appendChild(cellElement);
+              });
+              table.appendChild(tr);
+            });
+            container.appendChild(table);
+            inTable = false;
+            tableContent = [];
+          }
+          if (line.trim()) {
+            const p = document.createElement('p');
+            p.innerHTML = line;
+            container.appendChild(p);
+          }
+        }
+      });
+
+      if (currentList) container.appendChild(currentList);
+      if (inTable) {
+        const table = document.createElement('table');
+        tableContent.forEach((row, index) => {
+          const tr = document.createElement('tr');
+          row.split('|').slice(1, -1).forEach(cell => {
+            const cellElement = document.createElement(index === 0 ? 'th' : 'td');
+            cellElement.textContent = cell.trim();
+            tr.appendChild(cellElement);
+          });
+          table.appendChild(tr);
+        });
+        container.appendChild(table);
+      }
+
+      return container.innerHTML;
+    }
+
+    // Show typing indicator
+    function showTypingIndicator() {
+      const typingId = "typing-" + Date.now();
+      const typingDiv = document.createElement("div");
+      typingDiv.className = "typing-indicator";
+      typingDiv.id = typingId;
+      typingDiv.innerHTML = `CareerGuide Pro is thinking <div class="typing-dots"><span></span><span></span><span></span></div>`;
+      chatBody.appendChild(typingDiv);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      return typingId;
+    }
+
+    // Remove typing indicator
+    function removeTypingIndicator(id) {
+      const indicator = document.getElementById(id);
+      if (indicator) indicator.remove();
+    }
+
+    // Show error message
+    function showError(message) {
+      const errorDiv = document.createElement("div");
+      errorDiv.className = "error-message";
+      errorDiv.innerHTML = message;
+      chatBody.appendChild(errorDiv);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    // Clear chat history
+    function clearChat() {
+      while (chatBody.children.length > 1) {
+        chatBody.removeChild(chatBody.lastChild);
+      }
+      conversationHistory = [
+        { role: "system", content: API_CONFIG.systemPrompt }
+      ];
+      responseCache.clear();
+      
+      // Clear current chat messages but keep the session
+      if (currentChatId && chatSessions[currentChatId]) {
+        chatSessions[currentChatId].messages = [];
+        saveChatSessions();
+        renderChatHistory();
+      }
+    }
+
+    // Feedback system
+    function sendFeedback(button, rating) {
+      const messageDiv = button.closest(".chat-message");
+      const response = messageDiv.querySelector(".bot-response").textContent;
+      
+      button.disabled = true;
+      button.textContent = rating === "helpful" ? "✓ Thank you!" : "✓ Noted";
+      
+      console.log("Feedback logged:", { 
+        question: conversationHistory[conversationHistory.length - 2]?.content || "Unknown",
+        response,
+        rating,
+        timestamp: new Date().toISOString()
+      });
+    }
+
+    // Initialize the app when the page loads
+    window.onload = initApp;
+  </script>
+</body>
+</html>

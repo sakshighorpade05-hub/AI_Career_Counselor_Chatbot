@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Login | AI Career Counselor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: url("/static/images/pqr1.jpg") no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Dark overlay */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.45); /* dim background */
+      z-index: 0;
+    }
+
+    .login-container {
+      display: flex;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+      max-width: 900px;
+      width: 100%;
+      overflow: hidden;
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-left {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .login-left img {
+      max-width: 350px;
+      width: 100%;
+      height: 300px;
+      border-radius: 50%; /* make it round */
+      object-fit: cover;  /* crop image neatly */
+      filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.4));
+      border: 3px solid #fff; /* thin white border */
+    }
+
+    .login-right {
+      flex: 1;
+      padding: 45px 35px;
+      text-align: left;
+      color: #fff;
+    }
+
+    .login-right h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fff;
+      font-size: 1.8rem;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 12px 42px 12px 15px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    .input-group input::placeholder {
+      color: #eee;
+    }
+
+    .input-group select option {
+      color: #000;
+    }
+
+    .input-group i {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #ddd;
+      pointer-events: none;
+    }
+
+    .btn {
+      background: linear-gradient(to right, #004080, #007fff);
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #003060, #0060cc);
+    }
+
+    .text-right {
+      text-align: right;
+      font-size: 0.9em;
+      margin-top: -10px;
+      margin-bottom: 15px;
+    }
+
+    .text-right a {
+      color: #ffeb3b;
+      text-decoration: none;
+    }
+
+    .text-right a:hover {
+      text-decoration: underline;
+    }
+
+    .bottom-text {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #eee;
+    }
+
+    .bottom-text a {
+      color: #ffeb3b;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .bottom-text a:hover {
+      text-decoration: underline;
+    }
+
+    /* Flash messages */
+    .alert {
+      padding: 12px 15px;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-align: left;
+    }
+    .alert-success {
+      background: rgba(76, 175, 80, 0.85);
+      color: #fff;
+    }
+    .alert-danger {
+      background: rgba(244, 67, 54, 0.85);
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .login-container { flex-direction: column; }
+      .login-left { padding: 20px; }
+      .login-right { padding: 25px 20px; }
+      .login-left img { height: 200px; max-width: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <!-- Left illustration -->
+    <div class="login-left">
+      <img src="/static/images/login.png" alt="Login Illustration">
+    </div>
+
+    <!-- Right form -->
+    <div class="login-right">
+      <form method="POST">
+        <h2>User Login</h2>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <!-- Role -->
+        <div class="input-group">
+          <select name="role" required>
+            <option value="" disabled selected>Select Role</option>
+            <option value="admin">Admin</option>
+            <option value="student">User</option>
+          </select>
+          <i data-lucide="user-check"></i>
+        </div>
+
+        <!-- Email -->
+        <div class="input-group">
+          <input type="email" name="email" placeholder="Enter your email" required />
+          <i data-lucide="mail"></i>
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+          <input type="password" name="password" placeholder="Enter your password" required />
+          <i data-lucide="lock"></i>
+        </div>
+
+        <!-- Forgot Password -->
+        <div class="text-right">
+          <a href="/forgot">Forgot Password?</a>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn">Login</button>
+
+        <!-- Register -->
+        <div class="bottom-text">
+          Don’t have an account? <a href="/register">Create New Account</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

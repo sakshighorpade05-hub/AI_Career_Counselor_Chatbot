@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reset Password | AI Career Counselor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * { 
+      box-sizing: border-box; 
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #64748b;
+      --light: #f8fafc;
+      --dark: #1e293b;
+      --success: #10b981;
+      --error: #ef4444;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 48px 40px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--success));
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .logo i {
+      font-size: 32px;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin-bottom: 8px;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--dark);
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--secondary);
+      margin-bottom: 32px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--dark);
+      font-size: 14px;
+    }
+
+    .input-with-icon {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--secondary);
+      font-size: 16px;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 14px 14px 14px 42px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.3s;
+      background-color: var(--light);
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .password-strength {
+      margin-top: 8px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+    }
+
+    .strength-bar {
+      height: 4px;
+      flex-grow: 1;
+      background-color: #e2e8f0;
+      border-radius: 2px;
+      margin-left: 8px;
+      overflow: hidden;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      transition: all 0.3s;
+      border-radius: 2px;
+    }
+
+    .show-password {
+      display: flex;
+      align-items: center;
+      margin-top: -12px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .show-password input {
+      margin-right: 8px;
+    }
+
+    .btn {
+      background-color: var(--primary);
+      color: white;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.3s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn i {
+      margin-right: 8px;
+    }
+
+    .note {
+      font-size: 14px;
+      color: var(--secondary);
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .note a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .note a:hover {
+      text-decoration: underline;
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .alert-success {
+      background-color: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .alert-error {
+      background-color: rgba(239, 68, 68, 0.1);
+      color: var(--error);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 32px 24px;
+      }
+      
+      h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="logo">
+      <i class="fas fa-robot"></i>
+    </div>
+    
+    <h2>Reset Your Password</h2>
+    <p class="subtitle">Enter your email and new password to regain access to your account</p>
+
+    <div id="alertMessage" class="alert"></div>
+
+    <form id="resetForm">
+      <div class="form-group">
+        <label for="email">Registered Email</label>
+        <div class="input-with-icon">
+          <i class="fas fa-envelope input-icon"></i>
+          <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="new-password">New Password</label>
+        <div class="input-with-icon">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" id="new-password" name="new-password" placeholder="Create a strong password" required>
+        </div>
+        <div class="password-strength">
+          <span>Password strength:</span>
+          <div class="strength-bar">
+            <div class="strength-fill" id="passwordStrength"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm-password">Confirm Password</label>
+        <div class="input-with-icon">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" id="confirm-password" name="confirm-password" placeholder="Re-enter your password" required>
+        </div>
+      </div>
+
+      <div class="show-password">
+        <input type="checkbox" id="showPassword" onclick="togglePassword()">
+        <label for="showPassword">Show Password</label>
+      </div>
+
+      <button type="submit" class="btn">
+        <i class="fas fa-key"></i> Reset Password
+      </button>
+    </form>
+
+    <p class="note">Remember your password? <a href="/login">Return to login</a></p>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const newPass = document.getElementById('new-password');
+      const confirmPass = document.getElementById('confirm-password');
+      const type = newPass.type === 'password' ? 'text' : 'password';
+      newPass.type = confirmPass.type = type;
+    }
+
+    function showAlert(message, type) {
+      const alertElement = document.getElementById('alertMessage');
+      alertElement.textContent = message;
+      alertElement.className = `alert alert-${type}`;
+      alertElement.style.display = 'block';
+      
+      setTimeout(() => {
+        alertElement.style.display = 'none';
+      }, 5000);
+    }
+
+    function checkPasswordStrength(password) {
+      let strength = 0;
+      const strengthBar = document.getElementById('passwordStrength');
+      
+      if (password.length >= 8) strength += 25;
+      if (/[A-Z]/.test(password)) strength += 25;
+      if (/[0-9]/.test(password)) strength += 25;
+      if (/[^A-Za-z0-9]/.test(password)) strength += 25;
+      
+      strengthBar.style.width = `${strength}%`;
+      
+      if (strength < 50) {
+        strengthBar.style.backgroundColor = '#ef4444';
+      } else if (strength < 75) {
+        strengthBar.style.backgroundColor = '#f59e0b';
+      } else {
+        strengthBar.style.backgroundColor = '#10b981';
+      }
+    }
+
+    document.getElementById('new-password').addEventListener('input', function() {
+      checkPasswordStrength(this.value);
+    });
+
+    document.getElementById('resetForm').addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const newPassword = document.getElementById('new-password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+
+      if (newPassword !== confirmPassword) {
+        showAlert("Passwords do not match. Please try again.", "error");
+        return;
+      }
+
+      if (newPassword.length < 8) {
+        showAlert("Password must be at least 8 characters long.", "error");
+        return;
+      }
+
+      // Show loading state
+      const submitBtn = document.querySelector('.btn');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+      submitBtn.disabled = true;
+
+      try {
+        const response = await fetch('/reset_password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, new_password: newPassword })
+        });
+
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+          showAlert(result.message, "success");
+          setTimeout(() => {
+            window.location.href = "/login";
+          }, 2000);
+        } else {
+          showAlert(result.message, "error");
+          if (result.message.includes("not found")) {
+            setTimeout(() => {
+              window.location.href = "/register";
+            }, 3000);
+          }
+        }
+      } catch (error) {
+        showAlert("An error occurred. Please try again.", "error");
+      } finally {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
